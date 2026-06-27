@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: markethub_backend
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./docker_data:/app/data
+
+    environment:
+      - DATABASE_URL=sqlite:///app/data/market.db
+
+    restart: always
